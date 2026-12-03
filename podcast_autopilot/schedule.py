@@ -55,8 +55,10 @@ def _q(text) -> str:
 
 
 def register_command(cfg, config_path: Path, python: Path) -> str:
-    config = PureWindowsPath(Path(config_path).absolute())
-    pythonw = PureWindowsPath(python).with_name("pythonw.exe")
+    # Through str: Python 3.11 builds a Windows path from the parts of another path object and drops the root
+    # of a drive when that object is not a Windows path.
+    config = PureWindowsPath(str(Path(config_path).absolute()))
+    pythonw = PureWindowsPath(str(python)).with_name("pythonw.exe")
     sched = cfg.schedule
     days = ",".join(_NAMES[_DAYS.index(d)] for d in sorted(set(sched.weekdays), key=_DAYS.index))
     argument = f'-m podcast_autopilot run --scheduled --config "{config}"'
