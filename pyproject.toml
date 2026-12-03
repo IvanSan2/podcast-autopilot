@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "podcast-autopilot"
+version = "0.1.0"
+description = "Collects news, writes a two-host podcast script, voices it, mixes it and publishes it."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ivan San" }]
+requires-python = ">=3.11"
+dependencies = [
+    "requests",
+    "pydantic>=2",
+    "PyYAML",
+    "python-dotenv",
+    "defusedxml",
+    "beautifulsoup4",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.68"]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["podcast_autopilot", "podcast_autopilot.steps"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

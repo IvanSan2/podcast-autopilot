@@ -1,0 +1,64 @@
+# Space Weekly: a ten-minute English show about the week at NASA.
+#
+# A setup that runs as it is: copy it to config.yaml, put your OpenRouter key in .env and run `check`.
+# The feed is NASA's own. NASA content is generally not subject to copyright in the United States:
+# https://www.nasa.gov/nasa-brand-center/images-and-media/
+# For any other source, check that its terms let you retell its articles.
+
+podcast:
+  id: space-weekly
+  title: Space Weekly
+  language: en
+  about: >-
+    A weekly look at what NASA did: missions, science results and launches.
+    For curious listeners, not for engineers; explain every term the first time it comes up.
+  description: Two hosts talk through the week at NASA, from rovers to rockets.
+  target_minutes: 10
+  news_count: 5
+
+hosts:
+  - name: Maya
+    backstory: >-
+      A former planetarium guide. Explains things with everyday comparisons
+      and lights up at anything that has wheels on another planet.
+    voices:
+      dialogue: Kore
+      per_line: jessica
+  - name: Tom
+    backstory: >-
+      A software engineer and a friendly sceptic. Wants to know what it cost,
+      what it is for and whether the launch date will slip again.
+    voices:
+      dialogue: Puck
+      per_line: liam
+
+tone:
+  preset: ironic
+  profanity: none
+  notes: ""
+
+sources:
+  period_days: 7
+  rss:
+    - https://www.nasa.gov/feed/
+  telegram: []
+  selection_notes: Prefer stories with a result or a date over announcements about announcements.
+
+models:
+  text: anthropic/claude-opus-5.5
+  voice_mode: dialogue
+  voice_dialogue: google/gemini-3.8-flash-tts
+  voice_per_line: elevenlabs/eleven-v4
+
+publish:
+  site:
+    enabled: false
+    category: Science
+  telegram:
+    enabled: false
+
+schedule:
+  enabled: false
+  weekdays: [sun]
+  time: "08:00"
+  every_weeks: 1

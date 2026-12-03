@@ -1,0 +1,61 @@
+# Copy this file to config.yaml and edit it. config.yaml is git-ignored.
+# Secrets (OPENROUTER_API_KEY, TELEGRAM_BOT_TOKEN) go in .env, never here.
+
+podcast:
+  id: my-podcast               # lowercase letters, digits and dashes
+  title: My Podcast
+  language: en                 # en ru he es de fr pt it uk pl tr ar hi
+  about: A weekly two-host show about the news of the week.
+  # description: A weekly show about the news.   # public text in the podcast language; default: about
+  target_minutes: 10           # 1..60
+  news_count: 5                # 1..12
+  # cover: assets/cover.jpg    # paths are relative to this file
+  # music: assets/theme.mp3
+  # preview_text: Hello, this is a voice check.   # default: a phrase in the podcast language
+
+hosts:                         # exactly two
+  - name: Ann
+    backstory: Curious and well read; likes to argue, always kindly.
+    voices:
+      dialogue: Kore           # voice name for the dialogue model
+      per_line: jessica        # voice name for the per-line model
+  - name: Bob
+    backstory: A dry comedian who enjoys a good tangent.
+    voices:
+      dialogue: Puck
+      per_line: liam
+
+tone:
+  preset: ironic               # calm | ironic | edgy | serious
+  profanity: none              # none | mild | allowed
+  notes: ""
+
+sources:
+  period_days: 7               # 1..31
+  rss:
+    - https://example.com/feed/
+  telegram: []                 # at least one of rss or telegram is required
+  selection_notes: ""
+
+models:
+  text: anthropic/claude-opus-5.5
+  voice_mode: dialogue         # dialogue | per_line
+  voice_dialogue: google/gemini-3.8-flash-tts
+  voice_per_line: elevenlabs/eleven-v4
+
+publish:
+  site:
+    enabled: false
+    # repo_path: ../my-podcast-site
+    # base_url: https://example.github.io/my-podcast
+    # owner_email: me@example.com
+    category: News
+  telegram:
+    enabled: false
+    # channel: "@my_channel"
+
+schedule:
+  enabled: false
+  weekdays: [sun]              # mon tue wed thu fri sat sun
+  time: "08:00"                # HH:MM
+  every_weeks: 1
